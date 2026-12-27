@@ -21,11 +21,16 @@ def search(compare, extras=()):
     rng = random.Random(17)
     trials = list(extras) + [[3,-2,5],[-7,-4,-9],[0],[1],[-1],[2,2]]
     trials += [[rng.randint(-12,12) for _ in range(rng.randint(1,12))] for _ in range(90)]
+    cache = {}
     count = 0
     def mismatch(case):
         nonlocal count
-        count += 1
-        outputs = compare(case)
+        # Each uncached input runs both programs, potentially in Docker.
+        key = tuple(case)
+        if key not in cache:
+            cache[key] = compare(case)
+            count += 1
+        outputs = cache[key]
         return outputs[0] != outputs[1], outputs
     for original in trials:
         different, outputs = mismatch(original)
