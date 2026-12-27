@@ -2,6 +2,23 @@
 
 Compare C++17 solutions for the integer-array input format. The seeded demo compares two maximum-element implementations. One initializes its accumulator to zero and fails on all-negative arrays.
 
+## Reproduce the bug
+
+The reference prints `-1` for this input. The challenger prints `0` because its starting value beats every negative number.
+
+```text
+1
+-1
+```
+
+The search tries the original array, deletes chunks, then simplifies individual numbers. It assumes deterministic programs and reuses outputs for identical arrays within one search. The report counts unique inputs actually run against the pair.
+
+Run the search tests with Python alone, without Docker, Streamlit or API keys.
+
+```sh
+python -m unittest -v test_duel
+```
+
 ## Run locally
 
 Use Python 3.11 or newer. In a virtual environment in this repository, run:
